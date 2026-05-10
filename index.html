@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Intercity Taxi Pro</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('order')"><i class="fas fa-car"></i><span>Buyurtma</span></button>
+            <button class="tab-btn" onclick="showTab('map')"><i class="fas fa-map-marked-alt"></i><span>Xarita</span></button>
+            <button class="tab-btn" onclick="showTab('profile')"><i class="fas fa-user"></i><span>Profil</span></button>
+        </div>
+
+        <!-- Order Tab -->
+        <div id="order-tab" class="tab-content active">
+            <div class="card">
+                <h2><i class="fas fa-location-arrow"></i> Qayerga boramiz?</h2>
+                <div class="input-group">
+                    <label>Qayerdan</label>
+                    <select id="from_region">
+                        <option value="Toshkent">Toshkent</option>
+                        <option value="Samarqand">Samarqand</option>
+                        <option value="Buxoro">Buxoro</option>
+                        <!-- Add others -->
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Qayerga</label>
+                    <select id="to_region">
+                        <option value="Samarqand">Samarqand</option>
+                        <option value="Toshkent">Toshkent</option>
+                        <option value="Andijon">Andijon</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Sizning narxingiz (so'm)</label>
+                    <input type="number" id="price" placeholder="Masalan: 150000">
+                </div>
+                <button class="main-btn" onclick="sendOrder()">Buyurtma berish</button>
+            </div>
+        </div>
+
+        <!-- Map Tab -->
+        <div id="map-tab" class="tab-content">
+            <div id="map"></div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile-tab" class="tab-content">
+            <div class="card profile-card">
+                <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                <h3 id="user-name">Foydalanuvchi</h3>
+                <p id="user-role">Mijoz</p>
+                <div class="stats">
+                    <div class="stat-item"><span>Balans</span><strong id="balance">0 so'm</strong></div>
+                    <div class="stat-item"><span>Safarlar</span><strong>0</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
